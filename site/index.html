@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cairn</title>
+  <meta name="description" content="An adventure that leads somewhere real." />
+  <meta name="theme-color" content="#06060f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='27' rx='10' ry='2.6' fill='%23e7e1d6'/><ellipse cx='16' cy='24' rx='9' ry='3' fill='%23bdb4a3'/><ellipse cx='16' cy='22.4' rx='7' ry='1.7' fill='%23ded6c8'/><ellipse cx='15.4' cy='18' rx='6.6' ry='2.7' fill='%23cfc7b8'/><ellipse cx='16.6' cy='12.6' rx='5' ry='2.4' fill='%23bdb4a3'/><ellipse cx='16' cy='7.6' rx='3.2' ry='2' fill='%23cfc7b8'/></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cairn" />
+  <meta property="og:description" content="An adventure that leads somewhere real." />
+  <meta property="og:url" content="https://trycairn.org/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Cairn" />
+  <meta name="twitter:description" content="An adventure that leads somewhere real." />
+
+  <link rel="stylesheet" href="/css/public-shell.css?v=20260718b" />
+  <style>
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #020617; color: #e2e8f0; -webkit-font-smoothing: antialiased; }
+    .glass-card { text-align: center; max-width: 28rem; }
+  </style>
+</head>
+<body data-tip-key="home">
+
+  <div id="cairn-bg" aria-hidden="true" data-progress="0.72" data-eggs="true" data-randomize="true" data-force-motion="true">
+    <canvas id="cairn-canvas"></canvas>
+  </div>
+
+  <div class="public-page is-centered">
+    <main class="glass-card fade-up">
+      <h1>Cairn</h1>
+      <p class="lede fade-up delay-1">An adventure that leads somewhere real.</p>
+      <p class="fade-up delay-1">
+        A quiet world of small quests, gentle games, and habits that feel like play — not a grind.
+        Your trail stays yours. No tracking. No dark patterns.
+      </p>
+
+      <div class="cta-stack fade-up delay-2">
+        <div class="cta-item">
+          <a href="/register/" class="stone stone-primary block">Find your trail</a>
+          <p class="cta-hint">Signup preview — see privacy &amp; arrival paths. No account created yet.</p>
+        </div>
+        <div class="cta-item">
+          <a href="/playtest/" class="stone block">Playtest interest</a>
+          <p class="cta-hint">Short alpha try — about twenty minutes, private link by email.</p>
+        </div>
+      </div>
+
+      <p class="quiet fade-up delay-3" style="font-size:0.72rem;margin-top:1.25rem;">
+        A game, built with care. Paths open when the stones are ready.<br />
+        <a href="mailto:hello@trycairn.org" class="inline">hello@trycairn.org</a>
+      </p>
+
+      <nav class="public-footer fade-up delay-3" aria-label="Quiet links">
+        <a href="/playtest/">Playtesters</a>
+        <a href="/soon/?to=community" data-trail="soon" data-soon="community">Community</a>
+        <a href="mailto:hello@trycairn.org">Say hello</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="/js/cairn-bg.js?v=20260718b" defer></script>
+  <script src="/js/trail-asides.js?v=20260718b" defer></script>
+</body>
+</html>

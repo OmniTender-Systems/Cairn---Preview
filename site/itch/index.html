@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cairn</title>
+  <meta name="description" content="Free browser companion — gentle game loops, privacy first." />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: #06060f; color: #e2e8f0;
+      font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    main {
+      max-width: 26rem; text-align: center;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid #1e293b;
+      border-radius: 1rem; padding: 2rem 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+    h1 {
+      margin: 0 0 0.35rem; font-weight: 800; font-size: 2rem;
+      color: #e8eef5;
+    }
+    .free { display: inline-block; margin: 0.5rem 0 0.75rem; padding: 0.2rem 0.65rem;
+      border-radius: 999px; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 700; color: #d5e6ee; border: 1px solid #3d5568; background: rgba(42,74,86,0.35); }
+    p { color: #94a3b8; margin: 0.45rem 0; font-size: 0.92rem; }
+    .cta { margin: 1.4rem 0 0.6rem; display: flex; flex-direction: column; gap: 0.55rem; align-items: center; }
+    a.btn {
+      display: inline-block; min-width: 14rem; padding: 0.85rem 1.5rem;
+      border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+      letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    a.btn-primary {
+      background: radial-gradient(120% 150% at 50% 25%, #2a4a56, #152830 70%, #0f172a);
+      border: 1px solid #6b8f9e; color: #d5e6ee;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45), 0 0 10px rgba(107,143,158,0.2);
+    }
+    a.btn-secondary {
+      background: radial-gradient(120% 150% at 50% 25%, #46566f, #1e293b 68%, #0f172a);
+      border: 1px solid #475569; color: #e2e8f0;
+    }
+    a.btn:hover { transform: translateY(-2px); }
+    a.btn:focus-visible { outline: 2px solid #9eb6c9; outline-offset: 3px; }
+    .quiet { font-size: 0.75rem; margin-top: 1.25rem; color: #64748b; line-height: 1.55; }
+    a.link { color: #9eb6c9; text-decoration: none; border-bottom: 1px solid #3d5568; }
+    a.link:hover { color: #d7e6f0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cairn</h1>
+    <span class="free">Free · browser · no install</span>
+    <p>A quiet companion with gentle game loops — trails, streaks, and small wins that feel like play, not a grind.</p>
+    <p>Privacy first. Pseudonymous by default. No ads, no data sales, no dark patterns.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://trycairn.org/playtest/" target="_blank" rel="noopener noreferrer">Raise a hand for playtest</a>
+      <a class="btn btn-secondary" href="https://trycairn.org/" target="_blank" rel="noopener noreferrer">About Cairn</a>
+    </div>
+    <p class="quiet">
+      Education and support only — not medical or clinical advice.<br />
+      Not affiliated with any fellowship or program.<br />
+      <a class="link" href="mailto:hello@trycairn.org">hello@trycairn.org</a>
+    </p>
+  </main>
+</body>
+</html>

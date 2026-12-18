@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cairn — Find your trail</title>
+  <meta name="description" content="A quiet signup preview — pseudonymous trail name, no passwords, privacy first." />
+  <meta name="theme-color" content="#06060f" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='25' rx='10' ry='3.4' fill='%23bdb4a3'/><ellipse cx='16' cy='18' rx='7.4' ry='3' fill='%23cfc7b8'/><ellipse cx='16' cy='12' rx='5' ry='2.6' fill='%23bdb4a3'/><ellipse cx='16' cy='7' rx='3' ry='2' fill='%23cfc7b8'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cairn — Find your trail" />
+  <meta property="og:description" content="A quiet signup preview. Pseudonymous. No passwords." />
+  <meta property="og:url" content="https://trycairn.org/register/" />
+  <link rel="stylesheet" href="/css/public-shell.css?v=20260718b" />
+  <style>
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #020617; }
+    .glass-card { text-align: center; max-width: 28rem; }
+    .glass-card h1 { font-size: 1.55rem; }
+    .tag { font-size: 1rem; color: #cbd5e1; margin: 0.2rem 0 1.2rem; font-style: italic; }
+    .hint { font-size: 0.78rem; color: #64748b; margin: 0.3rem 0 0; }
+    .privacy-strip {
+      text-align: left; margin: 1rem 0 1.25rem; padding: 0.9rem 1rem;
+      background: rgba(30, 41, 59, 0.55); border: 1px solid #334155; border-radius: 0.75rem;
+    }
+    .privacy-strip p { margin: 0.35rem 0; font-size: 0.86rem; color: #94a3b8; line-height: 1.55; }
+    .privacy-strip strong { color: #cbd5e1; font-weight: 600; }
+    .path-card-icon {
+      flex-shrink: 0; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; border-radius: 0.5rem; background: rgba(15, 23, 42, 0.8); border: 1px solid #334155;
+    }
+    .path-detail {
+      text-align: left; margin: 0.85rem 0 0.4rem; padding: 0.85rem 1rem;
+      border: 1px dashed #3d5568; border-radius: 0.65rem; background: rgba(15, 23, 42, 0.45);
+    }
+    .path-detail p { margin: 0.3rem 0; font-size: 0.86rem; }
+    .path-detail .hint { margin-top: 0.55rem; }
+    .preview-field[disabled] { opacity: 0.55; cursor: not-allowed; }
+    .stone.ghost {
+      background: transparent; color: #94a3b8; box-shadow: none; border: 1px solid #334155;
+      margin-top: 0.4rem; font-size: 0.78rem; text-transform: none; letter-spacing: 0;
+      animation: none;
+    }
+    .stone.ghost:hover { transform: none; border-color: #7c9bb0; box-shadow: none; }
+    .scaffold-banner {
+      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #7c8ea3; margin: 0 0 1rem;
+    }
+  </style>
+</head>
+<body data-tip-key="register">
+  <div id="cairn-bg" aria-hidden="true" data-progress="0.55" data-eggs="true" data-randomize="true" data-force-motion="true">
+    <canvas id="cairn-canvas"></canvas>
+  </div>
+
+  <div class="public-page is-centered">
+    <main class="glass-card fade-up" data-register-scaffold>
+
+      <p class="scaffold-banner">Signup preview · nothing is created yet</p>
+
+      <div class="trail-dots" id="trail-dots" aria-hidden="true">
+        <div class="trail-dot active" id="dot-0"></div>
+        <div class="trail-dot" id="dot-1"></div>
+        <div class="trail-dot" id="dot-2"></div>
+        <div class="trail-dot" id="dot-3"></div>
+      </div>
+
+      <!-- Step 0: Privacy welcome -->
+      <div class="step visible" id="step-0">
+        <h1>How the trail will work</h1>
+        <p class="tag">A quiet preview of signup — before the gate opens.</p>
+        <div class="privacy-strip">
+          <p><strong>Trail name, not legal name.</strong> The world only sees the name you choose here.</p>
+          <p><strong>No passwords.</strong> You arrive with this device, a quiet email link, or a short phone code.</p>
+          <p><strong>Contact stays for access only.</strong> Email or phone never become your display name, and never walk the public trail.</p>
+          <p><strong>Reversible.</strong> You can turn back any time. This page stores nothing.</p>
+        </div>
+        <p class="hint">Accounts are not live yet. Walk the steps to see the shape — at the end, you can raise a hand on the waitlist.</p>
+        <button type="button" class="stone stone-primary block" id="btn-welcome-next">Walk the preview →</button>
+        <a class="back-link" href="/">&larr; back to Cairn</a>
+      </div>
+
+      <!-- Step 1: Trail name -->
+      <div class="step" id="step-1">
+        <h1>Choose your trail name</h1>
+        <p class="tag">This is how the world knows you here.</p>
+        <p>Your real name stays with you. Your trail name is all that travels.</p>
+        <div class="field" style="margin-top:1.4rem;">
+          <label for="trail-name-input">Trail name</label>
+          <input id="trail-name-input" type="text" placeholder="e.g. quiet_fox or stillwater" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="32" />
+        </div>
+        <p class="hint">3–32 characters · letters, numbers, underscores, hyphens · stays on this page only today</p>
+        <div class="status" id="name-status" role="status"></div>
+        <button type="button" class="stone stone-primary block" id="btn-name-next">Place this stone →</button>
+        <button type="button" class="back-link" id="btn-name-back">&larr; back to privacy</button>
+      </div>
+
+      <!-- Step 2: Arrival path -->
+      <div class="step" id="step-2">
+        <h1>How would you like to arrive?</h1>
+        <p class="tag">No passwords. Choose your path.</p>
+        <div class="privacy-strip" style="margin-top:0.5rem;">
+          <p>Whatever you pick, the contact point is a <strong>key to the gate</strong> — not a name on the trail.</p>
+        </div>
+
+        <div class="path-cards" id="path-cards">
+          <button type="button" class="path-card" data-path="device" id="card-device">
+            <span class="path-card-icon" aria-hidden="true">◇</span>
+            <span class="path-card-text">
+              <span class="path-card-title">This device</span>
+              <span class="path-card-desc">Touch ID, Face ID, or your device PIN — the secret stays on your device</span>
+            </span>
+          </button>
+          <button type="button" class="path-card" data-path="email" id="card-email">
+            <span class="path-card-icon" aria-hidden="true">✉️</span>
+            <span class="path-card-text">
+              <span class="path-card-title">A quiet link</span>
+              <span class="path-card-desc">One temporary link to your inbox — no password to remember</span>
+            </span>
+          </button>
+          <button type="button" class="path-card" data-path="sms" id="card-sms">
+            <span class="path-card-icon" aria-hidden="true">· · ·</span>
+            <span class="path-card-text">
+              <span class="path-card-title">A short code</span>
+              <span class="path-card-desc">One code to your phone — gone after you use it</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="path-detail" id="detail-device" hidden>
+          <p><strong style="color:#cbd5e1">This device</strong> — when live, your phone or computer confirms it is you. Nothing about the unlock leaves your hardware.</p>
+          <p class="hint">Preview only: we will not ask your device for a passkey today.</p>
+        </div>
+        <div class="path-detail" id="detail-email" hidden>
+          <p><strong style="color:#cbd5e1">Quiet link</strong> — when live, we email a one-time link. The address is for access only; it never becomes your trail name.</p>
+          <div class="field">
+            <label for="email-preview">Email (preview — disabled)</label>
+            <input id="email-preview" class="preview-field" type="email" placeholder="you@example.com" disabled tabindex="-1" />
+          </div>
+          <p class="hint">Nothing is sent from this page.</p>
+        </div>
+        <div class="path-detail" id="detail-sms" hidden>
+          <p><strong style="color:#cbd5e1">Short code</strong> — when live, one code arrives by text. The number opens the gate; it does not walk the trail.</p>
+          <div class="field">
+            <label for="phone-preview">Phone (preview — disabled)</label>
+            <input id="phone-preview" class="preview-field" type="tel" placeholder="+1 555 000 0000" disabled tabindex="-1" />
+          </div>
+          <p class="hint">Nothing is sent from this page.</p>
+        </div>
+
+        <div class="status" id="path-status" role="status"></div>
+        <button type="button" class="stone stone-primary block" id="btn-path-continue" disabled>Continue preview →</button>
+        <button type="button" class="back-link" id="btn-path-back">&larr; choose a different name</button>
+      </div>
+
+      <!-- Step 3: Terminal (jokes + waitlist) -->
+      <div class="step" id="step-3">
+        <div class="success-icon" aria-hidden="true">✧</div>
+        <h1 id="step3-heading">The gate is still settling</h1>
+        <p class="tag" id="step3-tag">Signup preview complete.</p>
+        <p class="trail-aside" id="step3-aside" aria-live="polite"></p>
+        <p class="hint" id="step3-name"></p>
+        <div class="privacy-strip">
+          <p>When accounts open, this is where the real path continues — same privacy shape you just walked.</p>
+          <p>Until then, you can raise a hand on the waitlist. One email. No pressure.</p>
+        </div>
+        <a class="stone stone-primary block" id="btn-waitlist" href="mailto:hello@trycairn.org?subject=Trail">Raise a hand — hello@trycairn.org</a>
+        <button type="button" class="stone ghost block" id="btn-terminal-again">Another stone of wisdom</button>
+        <p class="quiet" style="margin-top:1.1rem;">
+          Prefer a short alpha try?<br/>
+          <a href="/playtest/" class="inline">Playtest interest</a>
+        </p>
+        <button type="button" class="back-link" id="btn-terminal-back">&larr; pick a different path</button>
+        <a class="back-link" href="/">&larr; back to Cairn</a>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/cairn-bg.js?v=20260718b" defer></script>
+  <script src="/js/trail-asides.js?v=20260718b" defer></script>
+  <script src="/js/register-scaffold.js?v=20260718b" defer></script>
+</body>
+</html>

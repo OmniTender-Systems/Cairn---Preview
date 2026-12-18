@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cairn — Trail confirmation</title>
+  <meta name="description" content="Thanks — we received your trail interest." />
+  <meta name="theme-color" content="#06060f" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='25' rx='10' ry='3.4' fill='%23bdb4a3'/><ellipse cx='16' cy='18' rx='7.4' ry='3' fill='%23cfc7b8'/><ellipse cx='16' cy='12' rx='5' ry='2.6' fill='%23bdb4a3'/><ellipse cx='16' cy='7' rx='3' ry='2' fill='%23cfc7b8'/></svg>" />
+  <link rel="stylesheet" href="/css/public-shell.css?v=20260718b" />
+  <style>
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #020617; }
+    .glass-card { text-align: center; max-width: 28rem; }
+  </style>
+</head>
+<body>
+  <div id="cairn-bg" aria-hidden="true" data-progress="0.65" data-eggs="true" data-randomize="true" data-force-motion="true">
+    <canvas id="cairn-canvas"></canvas>
+  </div>
+
+  <div class="public-page is-centered">
+    <nav class="public-nav" style="position:absolute;top:1.25rem;left:1.25rem;width:auto;"><a href="/register/">&larr; Find your trail</a></nav>
+    <main class="glass-card fade-up">
+      <div class="success-icon" aria-hidden="true">✦</div>
+      <h1>Thank you</h1>
+      <p class="lede">Your interest is received.</p>
+      <p>If you emailed us with subject <strong style="color:#cbd5e1">Trail</strong>, we will reply when a place opens. No rush.</p>
+      <p class="trail-aside" data-trail-aside="early" aria-live="polite"></p>
+      <p>The signup preview on <a href="/register/" class="inline">Find your trail</a> shows how privacy will work when accounts open — nothing is created there yet.</p>
+      <p class="quiet"><a href="/" class="inline">Back to Cairn</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/playtest/" class="inline">Playtest interest</a></p>
+    </main>
+  </div>
+  <script src="/js/cairn-bg.js?v=20260718b" defer></script>
+  <script src="/js/trail-asides.js?v=20260718b" defer></script>
+</body>
+</html>
